@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRA - My List</title>
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            
+            <div class="logo">
+                <img src="img/movie-camera.png" alt="MRA Logo" class="logo-icon">
+                <div class="text-group">
+                    <h1>M R A</h1>
+                  </div>
+            </div>
+            
+            <nav>
+                <a href="#" class="nav-btn active" data-page="home">الرئيسية</a>
+                <a href="#" class="nav-btn" data-page="add">إضافة متعة جديدة</a>
+                <a href="#" class="nav-btn" data-page="library">المكتبة</a>
+                <a href="#" class="nav-btn" data-page="settings">الإعدادات</a>
+            </nav>
+        </header>
+        
+        <section id="home" class="page active">
+            <h2 class="page-title">الصفحة الرئيسية</h2>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>الأنمي المضافة</h3>
+                    <div class="stat-number" id="anime-count">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>الأفلام المضافة</h3>
+                    <div class="stat-number" id="movies-count">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>المسلسلات المضافة</h3>
+                    <div class="stat-number" id="series-count">0</div>
+                </div>
+            </div>
+            
+            <a href="#" class="add-new-btn" data-page="add">إضافة متعة جديدة</a>
+            
+            <div class="recent-items">
+                <h3 style="margin-bottom: 15px; color: var(--primary);">آخر الإضافات</h3>
+                <div class="items-grid" id="recent-items">
+                    </div>
+            </div>
+        </section>
+        
+        <section id="add" class="page">
+            <h2 class="page-title">إضافة متعة جديدة</h2>
+            
+            <form id="add-form">
+                <div class="form-group">
+                    <label for="item-name">اسم الأنمي/الفيلم/المسلسل</label>
+                    <input type="text" id="item-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>صورة الغلاف (اختياري - حد أقصى 5 ميجابايت)</label>
+                    <div class="file-input-container">
+                        <input type="file" id="item-image" accept="image/*" class="form-control">
+                        <div class="file-input-display" id="item-image-preview">
+                            اختر صورة (اختياري)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-type">النوع</label>
+                    <select id="item-type" class="form-control" required>
+                        <option value="">اختر النوع</option>
+                        <option value="anime">أنمي</option>
+                        <option value="movie">فيلم</option>
+                        <option value="series">مسلسل</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-genre">التصنيف</label>
+                    <select id="item-genre" class="form-control" required>
+                        <option value="">اختر التصنيف</option>
+                        <option value="action">أكشن</option>
+                        <option value="horror">رعب</option>
+                        <option value="romance">رومانسي</option>
+                        <option value="comedy">كوميدي</option>
+                        <option value="drama">دراما</option>
+                        <option value="sci-fi">خيال علمي</option>
+                        <option value="thriller">إثارة</option> </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">إضافة إلى المكتبة</button>
+            </form>
+        </section>
+        
+        <section id="library" class="page">
+            <h2 class="page-title">المكتبة</h2>
+            
+            <div class="library-filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="anime">أنمي</button>
+                <button class="filter-btn" data-filter="movie">أفلام</button>
+                <button class="filter-btn" data-filter="series">مسلسلات</button>
+                <button class="filter-btn" data-filter="to-watch">أريد مشاهدته</button>
+                <button class="filter-btn" data-filter="watched">تمت مشاهدته</button>
+            </div>
+            
+            <div class="items-grid" id="library-items">
+                </div>
+        </section>
+        
+        <section id="settings" class="page">
+            <h2 class="page-title">الإعدادات وإدارة البيانات</h2>
+            
+            <div class="settings-section">
+                <h3>إدارة البيانات</h3>
+                <div class="data-management">
+                    <div class="export-btn" id="export-data">
+                        <i class="fas fa-download"></i> تصدير البيانات
+                    </div>
+                    <div class="import-btn" id="import-data">
+                        <i class="fas fa-upload"></i> استيراد البيانات
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>حول التطبيق</h3>
+                <p style="font-size: 0.7rem; line-height: 1.8;">
+ ✌️ سويت هذا الموقع عشان أرجع للأشياء اللي ما تابعتها وأذكّر نفسي فيها، وأيضاً عشان يفيدكم زي ما فادني 🎬✨.<br>                  
+ الفكرة بكل بساطة إني أجمع الأنميات، الأفلام، والمسلسلات المفضلة في مكان واحد، وأقدر أصنّفها وأقيّمها بسهولة 🔖<br>
+ ⭐ صممت الموقع بأسلوب البيكسل 🎮 عشان يعطي إحساس ممتع ومختلف، وكأنه دفتر رقمي أرجع له في أي وقت<br>
+ 🕒 وبإذن الله أضيف ميزات أكثر مستقبلاً عشان تكون التجربة أجمل وأسهل 🚀💡.<br>                    
+                    
+                </p>
+                <a href="https://azhari-mra.github.io/English-Learning/" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">
+                    <i class="fas fa-arrow-right"></i> Other Links
+                </a>
+            </div>
+        </section>
+        
+        <div class="modal" id="rating-modal">
+            <div class="modal-content">
+                <button class="close-modal" data-modal="rating-modal">&times;</button>
+                <h3 class="modal-title">تقييم العنصر</h3>
+                <p id="item-to-rate" style="margin-bottom: 15px; font-size: 0.8rem;"></p>
+                
+                <div class="form-group">
+                    <label>التقييم</label>
+                    <div class="star-rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-comment">تعليق (اختياري)</label>
+                    <textarea id="item-comment" class="form-control" rows="3"></textarea>
+                </div>
+                
+                <button id="save-rating" class="btn btn-primary">حفظ التقييم</button>
+            </div>
+        </div>
+
+        <div class="modal" id="delete-modal">
+            <div class="modal-content">
+                <button class="close-modal" data-modal="delete-modal">&times;</button>
+                <h3 class="modal-title" style="color: #f44336;">تأكيد الحذف</h3>
+                <p style="margin-bottom: 20px; font-size: 0.8rem;">
+                    هل أنت متأكد من حذف العنصر 
+                    <strong id="item-to-delete-name" style="color: #fff;">[اسم العنصر]</strong> 
+                    من مكتبتك؟
+                    <br>
+                    لا يمكن التراجع عن هذا الإجراء!
+                </p>
+                
+                <div class="modal-actions">
+                    <button id="confirm-delete" class="btn" style="background-color: #f44336;">نعم، قم بالحذف</button>
+                    <button id="cancel-delete" class="btn" style="background-color: var(--gray);">إلغاء</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="edit-modal">
+            <div class="modal-content">
+                <button class="close-modal" data-modal="edit-modal">&times;</button>
+                <h3 class="modal-title" style="color: #ff9800;">تعديل العنصر</h3>
+                
+                <form id="edit-form">
+                    <div class="form-group">
+                        <label for="edit-item-name">اسم الأنمي/الفيلم/المسلسل</label>
+                        <input type="text" id="edit-item-name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>صورة الغلاف (اختياري - حد أقصى 5 ميجابايت)</label>
+                        <div class="file-input-container">
+                            <input type="file" id="edit-item-image" accept="image/*" class="form-control">
+                            <div class="file-input-display" id="edit-item-image-preview">
+                                اختر صورة (اختياري)
+                            </div>
+                        </div>
+                        <p style="font-size: 0.6rem; color: #aaa; margin-top: 5px;">
+                            ملاحظة: اختيار ملف جديد سيستبدل الصورة الحالية.
+                        </p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-item-type">النوع</label>
+                        <select id="edit-item-type" class="form-control" required>
+                            <option value="anime">أنمي</option>
+                            <option value="movie">فيلم</option>
+                            <option value="series">مسلسل</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-item-genre">التصنيف</label>
+                        <select id="edit-item-genre" class="form-control" required>
+                            <option value="action">أكشن</option>
+                            <option value="horror">رعب</option>
+                            <option value="romance">رومانسي</option>
+                            <option value="comedy">كوميدي</option>
+                            <option value="drama">دراما</option>
+                            <option value="sci-fi">خيال علمي</option>
+                            <option value="thriller">إثارة</option> </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="background-color: #ff9800;">حفظ التعديلات</button>
+                </form>
+            </div>
+        </div>
+        <footer>
+            <p>MRA - موقع متابعة الأنمي والأفلام والمسلسلات | تم التصميم بأسلوب البكسل</p>
+            <p style="margin-top: 10px;">جميع الحقوق محفوظة © 2025</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

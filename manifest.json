@@ -1,0 +1,21 @@
+{
+    "name": "MRA Tracker",
+    "short_name": "MRA",
+    "start_url": "index.htm",
+    "display": "standalone",
+    "background_color": "#1a1a1a",
+    "theme_color": "#ff3333",
+    "description": "تطبيق مكتبي لمتابعة الأنمي والأفلام والمسلسلات.",
+    "icons": [
+        {
+            "src": "img/mra-icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "img/mra-icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
